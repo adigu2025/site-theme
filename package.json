@@ -1,0 +1,21 @@
+{
+  "name": "site-theme",
+  "version": "0.1.0",
+  "description": "木子澄安診所與醫師個人網站共用的 Astro 版型",
+  "type": "module",
+  "keywords": ["astro-component"],
+  "exports": {
+    "./Shell.astro": "./Shell.astro",
+    "./Header.astro": "./Header.astro",
+    "./Title.astro": "./Title.astro",
+    "./PostList.astro": "./PostList.astro",
+    "./Pager.astro": "./Pager.astro",
+    "./Search.astro": "./Search.astro",
+    "./lib": "./lib.ts",
+    "./theme.css": "./theme.css"
+  },
+  "files": ["*.astro", "lib.ts", "theme.css"],
+  "peerDependencies": {
+    "astro": ">=7"
+  }
+}

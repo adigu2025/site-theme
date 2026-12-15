@@ -1,0 +1,19 @@
+---
+// 深藍頁首：左邊站名（可加小字副標），右邊選單，目前頁面金色底線
+import { url } from './lib';
+interface Props {
+  brand: string;
+  sub?: string;
+  nav: [string, string][];  // [站內路徑, 文字]
+}
+const { brand, sub, nav } = Astro.props;
+const here = Astro.url.pathname;
+---
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href={url('/')}><slot name="logo" />{brand}{sub && <span>{sub}</span>}</a>
+    <nav aria-label="主選單">
+      {nav.map(([p, t]) => <a href={url(p)} aria-current={here === url(p) ? 'page' : undefined}>{t}</a>)}
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,17 @@
+---
+// Pagefind 站內搜尋。建置後要跑 pagefind --site dist；只有 preview 與線上版能用
+import { url } from './lib';
+const { placeholder = '搜尋文章' } = Astro.props as { placeholder?: string };
+---
+<link rel="stylesheet" href={url('/pagefind/pagefind-ui.css')} />
+<div id="search"></div>
+<script is:inline define:vars={{ ui: url('/pagefind/pagefind-ui.js'), placeholder }}>
+  const s = document.createElement('script');
+  s.src = ui;
+  s.onload = () => new PagefindUI({ element: '#search', showSubResults: true, showImages: false, translations: { placeholder, zero_results: '找不到「[SEARCH_TERM]」相關的文章' } });
+  document.head.appendChild(s);
+</script>
+<style is:global>
+  #search { --pagefind-ui-primary: #3E6A7C; --pagefind-ui-text: #152831; --pagefind-ui-font: inherit; --pagefind-ui-scale: 1; }
+  #search .pagefind-ui__search-input { font-size: 18px; }
+</style>

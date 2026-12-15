@@ -1,0 +1,44 @@
+/* 品牌色與全站樣式。金色只當線條與底線，不當小字顏色 */
+:root {
+  --teal: #3E6A7C; --gold: #BC7F30; --navy: #152831;
+  --teal-50: #EEF3F5; --line: #D5DEE2; --text: #152831; --muted: #3F525B;
+  --font: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--text); background: #fff; font-size: 18px; line-height: 1.8; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--navy); }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.4; color: var(--navy); }
+h1 { font-size: 30px; margin: 32px 0 8px; }
+h2 { font-size: 24px; margin: 40px 0 12px; padding-left: 12px; border-left: 5px solid var(--gold); }
+h3 { font-size: 20px; margin: 28px 0 8px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px; z-index: 9; }
+.site-head { background: var(--navy); }
+.head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding-top: 12px; padding-bottom: 12px; }
+.brand { color: #fff; font-weight: 700; font-size: 20px; text-decoration: none; }
+.brand span { font-size: 15px; font-weight: 400; margin-left: 8px; opacity: .85; }
+.brand:hover { color: #fff; }
+.site-head nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-head nav a { color: #fff; text-decoration: none; font-size: 16px; padding: 4px 0; }
+.site-head nav a[aria-current="page"] { border-bottom: 3px solid var(--gold); }
+main { padding-bottom: 48px; min-height: 60vh; }
+.site-foot { background: var(--teal-50); border-top: 1px solid var(--line); padding: 24px 0; font-size: 15px; color: var(--muted); }
+.site-foot p { margin: 6px 0; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.disclaimer { color: var(--navy); }
+.muted { color: var(--muted); font-size: 15px; }
+.btn { display: inline-block; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 20px; border-radius: 6px; }
+.btn:hover { background: var(--navy); color: #fff; }
+.tag { display: inline-block; font-size: 15px; background: var(--teal-50); color: var(--teal); padding: 2px 10px; border-radius: 999px; text-decoration: none; margin: 0 6px 6px 0; }
+.crumbs { font-size: 15px; margin-top: 16px; color: var(--muted); }
+.crumbs a { color: var(--muted); }
+.seg { display: inline-block; }
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+}
