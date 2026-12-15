@@ -6,24 +6,30 @@
 
 | 檔案 | 用途 |
 |---|---|
-| `Shell.astro` | 全站外框：head（canonical、noindex、og／twitter 分享卡片、JSON-LD）、頁首與頁尾插槽、keep-words 詞語不跨行 |
-| `Header.astro` | 深藍頁首：站名、副標、選單，目前頁面金色底線 |
+| `Shell.astro` | 全站外框（加 `wide` 改電腦版寬版）：head（canonical、noindex、og／twitter 分享卡片、JSON-LD）、頁首與頁尾插槽、keep-words 詞語不跨行 |
+| `Header.astro` | 頁首：站名、頁首搜尋框（`search`，即時列出結果）、預約與社群按鈕列（`actions`，第一顆琥珀色主要按鈕，排在搜尋框正下方）、選單、深色模式切換鈕。目前頁面只換底線顏色、不加粗，換頁時不位移 |
 | `Title.astro` | 文章大標題，在全形標點後切段，避免詞語跨行（keepWords 不處理 h1） |
-| `PostList.astro` | 文章卡片格線，16:9 封面框（直式圖卡完整放入不裁切）、標題、一行 meta |
-| `Toc.astro` | 文章開頭「本頁內容」錨點列，h2 達 3 個才出現，編號 01、02 與內文一致 |
+| `PostList.astro` | 文章列表，預設純文字清單（標題、摘要、一行 meta）；加 `cards` 改 16:9 封面卡片格線 |
+| `Toc.astro` | 文章「本頁內容」錨點列，h2 達 3 個才出現，編號 01、02 與內文一致；加 `side` 改成電腦版側欄目錄 |
 | `Share.astro` | 文末分享：LINE、Facebook、複製連結（不用 alert） |
 | `Fab.astro` | 手機版右下固定按鈕（最多 2 顆），桌機與列印隱藏 |
 | `Pager.astro` | 分頁「第 N 頁／共 M 頁」 |
 | `Search.astro` | Pagefind 站內搜尋 |
 | `rehype.mjs` | `articlePlugin()`：Sätteri 文章外掛，參考文獻不編號、第一節後插一行預約連結 |
 | `lib.ts` | `url()`、`abs()`、`fmtDate()`、`readMinutes()`、`breadcrumbLd()`、`faqOf()`、`faqLd()` |
-| `theme.css` | 品牌色 Teal `#3E6A7C`、Gold `#BC7F30`、Navy `#152831`，字級，h2 金色邊線，按鈕（`.btn` 實心、`.btn-line` 細框，點擊高度 44px）、標籤、`.num-h2` 編號、`.note-box` 聲明框、`.cta-line` 文中連結 |
+| `theme.css` | 顏色變數（淺色、深色兩套）、字級、h2 邊線、膠囊按鈕（`.btn` 主色、`.btn.cta` 琥珀色預約鈕、`.btn-line` 細框，點擊高度 44px）、標籤、`.num-h2` 編號、`.note-box`、`.cta-line`；`scrollbar-gutter: stable` 與換頁淡入，換頁時頁首不跳動 |
 
 各網站自己保留：網站設定（站名、醫師、診所、主題）、頁首選單與頁尾內容、網站層級的結構化資料、路由頁面。
 
 ## 規則
 
 - 金色只當線條與底線，不當小字顏色。
+- 顏色一律用 `theme.css` 的變數，不寫死 `#fff` 或 `var(--navy)` 當字色，深色模式才會跟著換：
+  - 底色：`--bg` 頁面、`--surface` 卡片與頁首、`--teal-50` 淺色區塊、`--line` 線條。
+  - 文字：`--ink` 標題、`--text` 內文、`--muted` 次要字、`--link` 連結。
+  - 按鈕：`--primary`／`--on-primary`／`--primary-hover`；預約鈕 `--cta`／`--on-cta`／`--cta-hover`，全站只給預約用。
+  - 線條強調：`--accent`。舊名稱 `--teal`、`--gold` 仍可用，是別名。
+- 每個頁面主欄寬度要一致（網站用同一個主欄加側欄的外框），換頁時內容才不會左右跳。
 - 內文字級 18px（手機 17px），任何字不小於 14px。
 - 新元件不放灰色說明字；版面上看得到的中文用正體台灣用法、全形標點。
 
@@ -39,7 +45,8 @@ import Shell from 'site-theme/Shell.astro';
 import Header from 'site-theme/Header.astro';
 ---
 <Shell siteName="…" siteShort="…" description="…" graph={[…]} noindex>
-  <Header slot="header" brand="…" sub="消化內科" nav={[['/', '首頁']]} />
+  <Header slot="header" brand="…" nav={[['/', '首頁']]} search="/search/"
+    actions={[[預約網址, '線上預約'], [LINE 網址, '診所 LINE']]} />
   <slot />
   <Fragment slot="footer">…</Fragment>
 </Shell>

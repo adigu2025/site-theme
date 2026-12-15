@@ -1,19 +1,82 @@
 ---
-// 深藍頁首：左邊站名（可加小字副標），右邊選單，目前頁面金色底線
+// 頁首（格線排版，兩欄對齊）
+// 電腦：左欄站名、下方站內選單（目前頁面金色底線）；右欄搜尋框、正下方預約與社群（第一個是琥珀色預約鈕）；最右深色模式切換
+// 手機：站名＋切換鈕／搜尋框／預約與社群（四顆等寬）／站內選單，各一列
 import { url } from './lib';
 interface Props {
   brand: string;
   sub?: string;
-  nav: [string, string][];  // [站內路徑, 文字]
+  nav: [string, string][];       // [站內路徑, 文字]
+  actions?: [string, string][];  // [網址, 文字]，第一個是主要按鈕
+  search?: string;               // 搜尋頁的站內路徑；有給才出現搜尋框
 }
-const { brand, sub, nav } = Astro.props;
+const { brand, sub, nav, actions = [], search } = Astro.props;
 const here = Astro.url.pathname;
 ---
-<header class="site-head">
-  <div class="wrap head-row">
+<header class="site-head" data-pagefind-ignore>
+  <div class="wrap head">
     <a class="brand" href={url('/')}><slot name="logo" />{brand}{sub && <span>{sub}</span>}</a>
-    <nav aria-label="主選單">
+    {search && (
+      <form class="head-search" role="search" action={url(search)} data-pf={url('/pagefind/pagefind.js')}>
+        <label class="sr" for="hs-q">搜尋文章</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="hs-q" name="q" type="search" placeholder="搜尋文章" autocomplete="off" aria-controls="hs-list" aria-expanded="false" />
+        <ul id="hs-list" class="hs-list" role="listbox" hidden></ul>
+      </form>
+    )}
+    <button class="theme-btn" type="button" aria-label="切換深色模式" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a7.5 7.5 0 1 0 11.5 11.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
+    <nav class="main-nav" aria-label="主選單">
       {nav.map(([p, t]) => <a href={url(p)} aria-current={here === url(p) ? 'page' : undefined}>{t}</a>)}
     </nav>
+    {actions.length > 0 && (
+      <nav class="acts" aria-label="預約與社群">
+        {actions.map(([href, t], i) => <a class:list={{ 'act-main': i === 0 }} href={href}>{t}</a>)}
+      </nav>
+    )}
   </div>
 </header>
+<script is:inline>
+  // 深色模式：按一下切換，記住選擇；沒選過就跟著系統（Shell 開頭的小程式已先套好，不會閃白）
+  (() => {
+    const b = document.querySelector('.theme-btn'), r = document.documentElement;
+    const sync = () => b.setAttribute('aria-pressed', String(r.dataset.theme === 'dark'));
+    sync();
+    b.addEventListener('click', () => {
+      r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', r.dataset.theme); } catch {}
+      sync();
+    });
+  })();
+  // 頁首搜尋：打字就用 Pagefind 列出前 6 篇；注音選字中不搜尋、不送出；Enter 到搜尋頁看全部
+  (() => {
+    const f = document.querySelector('.head-search');
+    if (!f) return;
+    const q = f.querySelector('input'), list = f.querySelector('.hs-list');
+    let pf, timer, seq = 0;
+    const close = () => { list.hidden = true; q.setAttribute('aria-expanded', 'false'); };
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    async function run() {
+      const term = q.value.trim(), my = ++seq;
+      if (!term) return close();
+      try { pf = pf || await import(f.dataset.pf); } catch { return close(); }
+      const res = await pf.search(term);
+      const data = await Promise.all(res.results.slice(0, 6).map((r) => r.data()));
+      if (my !== seq) return;
+      list.innerHTML = data.length
+        ? data.map((d) => `<li><a href="${esc(d.url)}">${esc(d.meta.title || d.url)}</a></li>`).join('') + `<li class="all"><a href="${esc(f.action)}?q=${encodeURIComponent(term)}">看全部結果</a></li>`
+        : `<li class="none">找不到「${esc(term)}」相關的文章</li>`;
+      list.hidden = false; q.setAttribute('aria-expanded', 'true');
+    }
+    q.addEventListener('input', (e) => { if (e.isComposing) return; clearTimeout(timer); timer = setTimeout(run, 200); });
+    q.addEventListener('compositionend', () => { clearTimeout(timer); timer = setTimeout(run, 200); });
+    q.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) e.preventDefault();
+      if (e.key === 'Escape') close();
+    });
+    f.addEventListener('submit', (e) => { if (!q.value.trim()) e.preventDefault(); });
+    document.addEventListener('click', (e) => { if (!f.contains(e.target)) close(); });
+  })();
+</script>

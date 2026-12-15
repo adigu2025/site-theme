@@ -1,26 +1,46 @@
 ---
-// 文章列表：16:9 圖框（圖卡完整放進框內，不裁字），下面只放標題與「主題｜閱讀約 N 分鐘」
+// 文章列表。預設是純文字清單：標題、一句摘要、「日期｜主題｜閱讀約 N 分鐘」，一篇一行，不放縮圖
+// 加 cards 改成 16:9 圖卡格線（圖卡完整放進框內，不裁字）
 import { Image } from 'astro:assets';
 import type { ListItem } from './lib';
-const { items } = Astro.props as { items: ListItem[] };
+const { items, cards = false } = Astro.props as { items: ListItem[]; cards?: boolean };
 ---
-<ul class="post-list">
-  {items.map((p) => (
-    <li>
-      <a class="card" href={p.href}>
-        <span class="ph">{p.cover && <Image src={p.cover} alt="" width={320} height={400} />}</span>
-        <span class="t">{p.title}</span>
-        <span class="meta">{p.meta}</span>
-      </a>
-    </li>
-  ))}
-</ul>
+{cards ? (
+  <ul class="post-cards">
+    {items.map((p) => (
+      <li>
+        <a class="card" href={p.href}>
+          <span class="ph">{p.cover && <Image src={p.cover} alt="" width={320} height={400} />}</span>
+          <span class="t">{p.title}</span>
+          <span class="meta">{p.meta}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <ul class="post-list">
+    {items.map((p) => (
+      <li>
+        <a class="t" href={p.href}>{p.title}</a>
+        {p.description && <p class="d">{p.description}</p>}
+        <p class="meta">{p.meta}</p>
+      </li>
+    ))}
+  </ul>
+)}
 <style>
-  .post-list { list-style: none; padding: 0; margin: 16px 0 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; }
+  .post-list { list-style: none; padding: 0; margin: 8px 0 32px; }
+  .post-list li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .post-list li:first-child { padding-top: 8px; }
+  .post-list .t { display: inline-block; font-size: 20px; font-weight: 700; line-height: 1.5; color: var(--ink); text-decoration: none; }
+  .post-list .t:hover { color: var(--link); text-decoration: underline; }
+  .post-list .d { margin: 6px 0 0; font-size: 16px; line-height: 1.7; color: var(--text); }
+  .post-list .meta { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+  .post-cards { list-style: none; padding: 0; margin: 16px 0 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; }
   .card { display: block; text-decoration: none; color: var(--text); }
   .ph { display: flex; justify-content: center; align-items: center; aspect-ratio: 16 / 9; background: var(--teal-50); border-radius: 8px; overflow: hidden; }
   .ph :global(img) { height: 100%; width: auto; }
-  .t { display: block; margin-top: 12px; font-size: 19px; font-weight: 700; color: var(--navy); line-height: 1.5; }
-  .card:hover .t { color: var(--teal); }
-  .meta { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
+  .card .t { display: block; margin-top: 12px; font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+  .card:hover .t { color: var(--link); }
+  .card .meta { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
 </style>

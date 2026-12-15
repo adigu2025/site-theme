@@ -8,10 +8,17 @@ const { placeholder = '搜尋文章' } = Astro.props as { placeholder?: string }
 <script is:inline define:vars={{ ui: url('/pagefind/pagefind-ui.js'), placeholder }}>
   const s = document.createElement('script');
   s.src = ui;
-  s.onload = () => new PagefindUI({ element: '#search', showSubResults: true, showImages: false, translations: { placeholder, zero_results: '找不到「[SEARCH_TERM]」相關的文章' } });
+  s.onload = () => {
+    const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false, translations: { placeholder, zero_results: '找不到「[SEARCH_TERM]」相關的文章' } });
+    // 從頁首搜尋框按 Enter 過來的（?q=關鍵字），直接顯示結果
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) ui.triggerSearch(q);
+  };
   document.head.appendChild(s);
 </script>
 <style is:global>
-  #search { --pagefind-ui-primary: #3E6A7C; --pagefind-ui-text: #152831; --pagefind-ui-font: inherit; --pagefind-ui-scale: 1; }
+  #search { --pagefind-ui-primary: var(--link); --pagefind-ui-text: var(--text); --pagefind-ui-background: var(--bg); --pagefind-ui-border: var(--line); --pagefind-ui-tag: var(--teal-50); --pagefind-ui-font: inherit; --pagefind-ui-scale: 1; }
   #search .pagefind-ui__search-input { font-size: 18px; }
+  /* 關鍵字標示：預設黃底在深色模式看不清，改用主題色 */
+  #search mark { background: var(--teal-50); color: var(--ink); font-weight: 700; }
 </style>
