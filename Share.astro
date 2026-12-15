@@ -1,0 +1,31 @@
+---
+// 分享：LINE 排第一，再來 Facebook、複製連結。複製成功只改按鈕文字，不跳視窗
+const { href } = Astro.props as { href: string };
+const u = encodeURIComponent(href);
+---
+<div class="share" data-pagefind-ignore>
+  <p class="tt">分享這篇文章</p>
+  <p class="row">
+    <a class="btn-line" href={`https://social-plugins.line.me/lineit/share?url=${u}`} target="_blank" rel="noopener">LINE</a>
+    <a class="btn-line" href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener">Facebook</a>
+    <button class="btn-line copy" type="button" data-href={href}>複製連結</button>
+  </p>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.share .copy').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.href ?? location.href);
+        b.textContent = '已複製連結';
+      } catch {
+        b.textContent = '請從網址列複製';
+      }
+      setTimeout(() => (b.textContent = '複製連結'), 2500);
+    });
+  });
+</script>
+<style>
+  .share { margin: 32px 0; }
+  .tt { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: var(--navy); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+</style>

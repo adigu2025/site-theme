@@ -9,11 +9,15 @@
 | `Shell.astro` | 全站外框：head（canonical、noindex、og／twitter 分享卡片、JSON-LD）、頁首與頁尾插槽、keep-words 詞語不跨行 |
 | `Header.astro` | 深藍頁首：站名、副標、選單，目前頁面金色底線 |
 | `Title.astro` | 文章大標題，在全形標點後切段，避免詞語跨行（keepWords 不處理 h1） |
-| `PostList.astro` | 文章列表卡片，96×120 縮圖 |
+| `PostList.astro` | 文章卡片格線，16:9 封面框（直式圖卡完整放入不裁切）、標題、一行 meta |
+| `Toc.astro` | 文章開頭「本頁內容」錨點列，h2 達 3 個才出現，編號 01、02 與內文一致 |
+| `Share.astro` | 文末分享：LINE、Facebook、複製連結（不用 alert） |
+| `Fab.astro` | 手機版右下固定按鈕（最多 2 顆），桌機與列印隱藏 |
 | `Pager.astro` | 分頁「第 N 頁／共 M 頁」 |
 | `Search.astro` | Pagefind 站內搜尋 |
-| `lib.ts` | `url()`、`abs()`、`fmtDate()`、`breadcrumbLd()`、`faqOf()`、`faqLd()` |
-| `theme.css` | 品牌色 Teal `#3E6A7C`、Gold `#BC7F30`、Navy `#152831`，字級，h2 金色邊線，按鈕與標籤 |
+| `rehype.mjs` | `articlePlugin()`：Sätteri 文章外掛，參考文獻不編號、第一節後插一行預約連結 |
+| `lib.ts` | `url()`、`abs()`、`fmtDate()`、`readMinutes()`、`breadcrumbLd()`、`faqOf()`、`faqLd()` |
+| `theme.css` | 品牌色 Teal `#3E6A7C`、Gold `#BC7F30`、Navy `#152831`，字級，h2 金色邊線，按鈕（`.btn` 實心、`.btn-line` 細框，點擊高度 44px）、標籤、`.num-h2` 編號、`.note-box` 聲明框、`.cta-line` 文中連結 |
 
 各網站自己保留：網站設定（站名、醫師、診所、主題）、頁首選單與頁尾內容、網站層級的結構化資料、路由頁面。
 
@@ -39,6 +43,14 @@ import Header from 'site-theme/Header.astro';
   <slot />
   <Fragment slot="footer">…</Fragment>
 </Shell>
+```
+
+文章外掛接在 `astro.config.mjs`（Astro 7 預設 Sätteri，舊的 `rehypePlugins` 不能用）：
+
+```js
+import { satteri } from '@astrojs/markdown-satteri';
+import { articlePlugin } from 'site-theme/rehype';
+markdown: { processor: satteri({ hastPlugins: [articlePlugin({ cta: { parts: ['想討論：', [預約網址, '線上預約'], '。'] } })] }) }
 ```
 
 網站的 GitHub Actions 在 `npm ci` 之後跑 `npm update site-theme`，每次建置都拿最新版型。

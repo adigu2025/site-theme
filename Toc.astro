@@ -1,0 +1,28 @@
+---
+// 「本頁內容」錨點列：h2 達 3 個才出現，編號與內文 h2 的 01、02 一致（skip 裡的標題不編號）
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+  skip?: string[];
+}
+const { headings, skip = ['參考文獻'] } = Astro.props;
+let n = 0;
+const list = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ ...h, no: skip.includes(h.text) ? '' : String(++n).padStart(2, '0') }));
+---
+{list.length >= 3 && (
+  <nav class="toc" aria-label="本頁內容" data-pagefind-ignore>
+    <p class="tt">本頁內容</p>
+    <ol>
+      {list.map((h) => <li><a href={`#${h.slug}`}>{h.no && <span class="no">{h.no}</span>}{h.text}</a></li>)}
+    </ol>
+  </nav>
+)}
+<style>
+  .toc { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0 16px; margin: 0 0 32px; }
+  .tt { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--navy); }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 24px; }
+  a { display: flex; gap: 8px; align-items: baseline; min-height: 44px; padding: 8px 0; font-size: 16px; line-height: 1.6; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .no { font-weight: 700; flex: none; }
+</style>

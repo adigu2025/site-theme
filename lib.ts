@@ -32,7 +32,19 @@ export const faqLd = (faq: { q: string; a: string }[]) =>
 export interface ListItem {
   href: string;
   title: string;
-  description: string;
+  description?: string;
   meta: string;
   cover?: ImageMetadata;
+}
+
+// 閱讀時間：去掉 markdown 語法與網址後算字數，中文一分鐘約 400 字
+export function readMinutes(md = ''): number {
+  const text = md
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[#>*`|-]/g, '')
+    .replace(/\s+/g, '');
+  return Math.max(1, Math.round(text.length / 400));
 }

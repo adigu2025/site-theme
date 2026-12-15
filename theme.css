@@ -22,8 +22,9 @@ h3 { font-size: 20px; margin: 28px 0 8px; }
 .brand { color: #fff; font-weight: 700; font-size: 20px; text-decoration: none; }
 .brand span { font-size: 15px; font-weight: 400; margin-left: 8px; opacity: .85; }
 .brand:hover { color: #fff; }
-.site-head nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.site-head nav a { color: #fff; text-decoration: none; font-size: 16px; padding: 4px 0; }
+.site-head nav { display: flex; flex-wrap: wrap; gap: 0 16px; }
+/* 手機點擊目標至少 44px 高 */
+.site-head nav a { color: #fff; text-decoration: none; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; border-bottom: 3px solid transparent; }
 .site-head nav a[aria-current="page"] { border-bottom: 3px solid var(--gold); }
 main { padding-bottom: 48px; min-height: 60vh; }
 .site-foot { background: var(--teal-50); border-top: 1px solid var(--line); padding: 24px 0; font-size: 15px; color: var(--muted); }
@@ -31,8 +32,22 @@ main { padding-bottom: 48px; min-height: 60vh; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .disclaimer { color: var(--navy); }
 .muted { color: var(--muted); font-size: 15px; }
-.btn { display: inline-block; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 20px; border-radius: 6px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 0 20px; border-radius: 6px; }
 .btn:hover { background: var(--navy); color: #fff; }
+/* 細框按鈕：次要動作（看全部文章、分享） */
+.btn-line { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--teal); border-radius: 6px; background: #fff; color: var(--teal); font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn-line:hover { background: var(--teal-50); color: var(--navy); }
+/* 長網址、文獻卷期這類不能斷的長字串，在手機上照樣換行 */
+main { overflow-wrap: break-word; }
+main a { overflow-wrap: anywhere; }
+/* 文章 h2 自動編號 01、02；加 data-nonum 的（參考文獻）不編號 */
+.num-h2 { counter-reset: h2; }
+.num-h2 h2:not([data-nonum])::before { counter-increment: h2; content: counter(h2, decimal-leading-zero); margin-right: 12px; color: var(--teal); }
+/* 醫療資訊聲明框 */
+.note-box { border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; font-size: 16px; margin: 32px 0; }
+.note-box p { margin: 0; }
+/* 手機右下角固定按鈕（預約、LINE），寬螢幕不顯示 */
+.fab { display: none; }
 .tag { display: inline-block; font-size: 15px; background: var(--teal-50); color: var(--teal); padding: 2px 10px; border-radius: 999px; text-decoration: none; margin: 0 6px 6px 0; }
 .crumbs { font-size: 15px; margin-top: 16px; color: var(--muted); }
 .crumbs a { color: var(--muted); }
@@ -41,4 +56,11 @@ main { padding-bottom: 48px; min-height: 60vh; }
   body { font-size: 17px; }
   h1 { font-size: 26px; }
   h2 { font-size: 22px; }
+  .fab { display: flex; gap: 8px; position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5; }
+  .fab a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; background: var(--teal); color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 8px rgba(21, 40, 49, .25); }
+  .fab a + a { background: var(--navy); }
+  .site-foot { padding-bottom: 88px; }
 }
+@media print { .fab { display: none; } }
+/* 文中第一節後的預約文字連結（rehype.mjs 插入） */
+.cta-line { margin: 24px 0; padding: 12px 16px; border-left: 3px solid var(--teal); background: var(--teal-50); font-size: 17px; }

@@ -1,0 +1,7 @@
+---
+// 手機右下角固定按鈕，最多兩顆（樣式在 theme.css 的 .fab，寬螢幕不顯示）
+const { items } = Astro.props as { items: [string, string][] };
+---
+<nav class="fab" aria-label="預約與聯絡" data-pagefind-ignore>
+  {items.slice(0, 2).map(([href, text]) => <a href={href}>{text}</a>)}
+</nav>
