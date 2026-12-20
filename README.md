@@ -8,7 +8,7 @@
 |---|---|
 | `Shell.astro` | 全站外框（加 `wide` 改電腦版寬版）：head（canonical、noindex、og／twitter 分享卡片、JSON-LD）、頁首與頁尾插槽、keep-words 詞語不跨行 |
 | `Header.astro` | 頁首：站名、頁首搜尋框（`search`，即時列出結果）、預約與社群按鈕列（`actions`，第一顆琥珀色主要按鈕，排在搜尋框正下方）、選單、深色模式切換鈕。目前頁面只換底線顏色、不加粗，換頁時不位移 |
-| `Title.astro` | 文章大標題，在全形標點後切段，避免詞語跨行（keepWords 不處理 h1） |
+| `Title.astro` | 大標題，在全形標點後切段，避免詞語跨行（keepWords 不處理 h1）。給 `sub` 變雙色標題：主句之後換行接較小的黑體第二層；`sub` 給陣列時照陣列分段，手機上才不會斷在詞中間 |
 | `PostList.astro` | 文章列表，預設純文字清單（標題、摘要、一行 meta）；加 `cards` 改 16:9 封面卡片格線 |
 | `Toc.astro` | 文章「本頁內容」錨點列，h2 達 3 個才出現，編號 01、02 與內文一致；加 `side` 改成電腦版側欄目錄 |
 | `Share.astro` | 文末分享：LINE、Facebook、複製連結（不用 alert） |
@@ -17,7 +17,7 @@
 | `Search.astro` | Pagefind 站內搜尋 |
 | `rehype.mjs` | `articlePlugin()`：Sätteri 文章外掛，參考文獻不編號、第一節後插一行預約連結 |
 | `lib.ts` | `url()`、`abs()`、`fmtDate()`、`readMinutes()`、`breadcrumbLd()`、`faqOf()`、`faqLd()` |
-| `theme.css` | 顏色變數（淺色、深色兩套）、字級、h2 邊線、膠囊按鈕（`.btn` 主色、`.btn.cta` 琥珀色預約鈕、`.btn-line` 細框，點擊高度 44px）、標籤、`.num-h2` 編號、`.note-box`、`.cta-line`；`scrollbar-gutter: stable` 與換頁淡入，換頁時頁首不跳動 |
+| `theme.css` | 顏色變數（淺色、深色兩套）、字級、h1 與 h2 標點擠壓（halt）、h2 邊線、膠囊按鈕（`.btn` 主色、`.btn.cta` 琥珀色預約鈕、`.btn-line` 細框，點擊高度 44px）、標籤、`.num-h2` 編號、`.note-box`、`.cta-line`；`scrollbar-gutter: stable` 與換頁淡入，換頁時頁首不跳動 |
 
 各網站自己保留：網站設定（站名、醫師、診所、主題）、頁首選單與頁尾內容、網站層級的結構化資料、路由頁面。
 

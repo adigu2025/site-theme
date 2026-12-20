@@ -1,6 +1,8 @@
 ---
 // h1 不經過 keepWords，在全形標點後切段、每段不斷開，避免詞語跨行
-const { text } = Astro.props as { text: string };
-const segs = text.split(/(?<=[，。？！：；、）｜])/).filter(Boolean);
+// 給 sub 時是雙色標題：主句深色，sub 換行改用較小的黑體內文色字（網頁美感臨摹 2026-12-20：取代「標題＋副標」兩塊）
+// sub 給陣列時照陣列分段（手機上一段一行也不會在詞中間斷開），給字串時在全形標點後分段
+const { text, sub } = Astro.props as { text: string; sub?: string | string[] };
+const split = (t: string | string[]) => Array.isArray(t) ? t : t.split(/(?<=[，。？！：；、）｜])/).filter(Boolean);
 ---
-<h1>{segs.map((s) => <span class="seg">{s}</span>)}</h1>
+<h1 class:list={{ 'h1-duo': sub }}>{split(text).map((s) => <span class="seg">{s}</span>)}{sub && <span class="h1-sub">{split(sub).map((s) => <span class="seg">{s}</span>)}</span>}</h1>

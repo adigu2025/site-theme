@@ -40,6 +40,10 @@ a { color: var(--link); text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
 img { max-width: 100%; height: auto; }
 h1, h2, h3 { line-height: 1.4; color: var(--ink); }
+/* 標題的全形標點擠成半格（Apple 台灣的做法），大字的字距才勻；內文不擠 */
+h1, h2 { font-feature-settings: "halt"; }
+/* 雙色標題（Title 給 sub）：第二層換行、黑體、約主標七成大、內文色（README：不放灰色說明字），靠字型與字級分層 */
+.h1-duo .h1-sub { display: block; margin-top: .25em; font-family: var(--font); font-size: .68em; font-weight: 500; line-height: 1.45; letter-spacing: 0; color: var(--text); }
 h1 { font-size: 30px; margin: 32px 0 8px; }
 h2 { font-size: 24px; margin: 48px 0 16px; padding-left: 12px; border-left: 5px solid var(--gold); }
 h3 { font-size: 20px; margin: 28px 0 8px; }
